@@ -33,6 +33,23 @@
     "icon": "public/icon.ico",
     "artifactName": "${productName}-Windows-${version}-Setup.${ext}"
   },
+  // Microsoft Store package (MSIX/AppX). Built with `npm run build:store`.
+  // No code-signing certificate is configured, so electron-builder produces an
+  // unsigned package ("Windows Store only build") — Microsoft signs it on upload.
+  // identityName / publisher / publisherDisplayName must match Partner Center →
+  // FlowBreak → Product identity exactly (Store ID 9MTF4H794L3Z).
+  "appx": {
+    "identityName": "MansourTech.FlowBreak",
+    "publisher": "CN=81CE8EB7-C8CF-4F93-9043-2F11C67F4E0E",
+    "publisherDisplayName": "MansourTech",
+    "applicationId": "FlowBreak",
+    "displayName": "FlowBreak",
+    "backgroundColor": "transparent",
+    // Store listing languages. The UI also ships Arabic (src/shared/i18n/ar.ts),
+    // but "ar" is left out for now so Partner Center doesn't require an Arabic listing.
+    "languages": ["en-US", "de-DE"],
+    "artifactName": "${productName}-Store-${version}.${ext}"
+  },
   "nsis": {
     "oneClick": false,
     "perMachine": false,

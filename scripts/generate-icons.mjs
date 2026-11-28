@@ -1,9 +1,10 @@
-// Generates tray + app icons into public/.
+// Generates tray + app icons into public/, and Microsoft Store assets into build/appx/.
 //
 //   public/tray-icon.png      16x16   tray icon
 //   public/tray-icon@2x.png   32x32   tray icon (HiDPI)
 //   public/icon.png           512x512 app icon (Linux / fallback)
 //   public/icon.ico           Windows app icon with 16,32,48,64,128,256 sizes
+//   build/appx/*.png          Store (AppX/MSIX) logos + tiles, used by electron-builder's appx target
 //
 // Run with: node scripts/generate-icons.mjs
 
@@ -15,6 +16,8 @@ import { fileURLToPath } from 'node:url'
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const outDir = join(__dirname, '..', 'public')
 mkdirSync(outDir, { recursive: true })
+const appxDir = join(__dirname, '..', 'build', 'appx')
+mkdirSync(appxDir, { recursive: true })
 
 // -- PNG encoding --------------------------------------------------------------
 
@@ -43,11 +46,11 @@ function chunk(type, data) {
 }
 
 // raw: Buffer with size rows, each row = 1 filter byte + size*4 RGBA bytes.
-function encodePng(raw, size) {
+function encodePng(raw, width, height = width) {
   const sig = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
   const ihdr = Buffer.alloc(13)
-  ihdr.writeUInt32BE(size, 0)
-  ihdr.writeUInt32BE(size, 4)
+  ihdr.writeUInt32BE(width, 0)
+  ihdr.writeUInt32BE(height, 4)
   ihdr[8] = 8; ihdr[9] = 6; ihdr[10] = 0; ihdr[11] = 0; ihdr[12] = 0
   const idat = deflateSync(raw)
   return Buffer.concat([sig, chunk('IHDR', ihdr), chunk('IDAT', idat), chunk('IEND', Buffer.alloc(0))])
@@ -172,6 +175,20 @@ function supersample(renderFn, size, factor = 4) {
   return out
 }
 
+// Centers a supersampled app icon of iconSize px on a transparent width x height canvas.
+function renderOnCanvas(width, height, iconSize) {
+  const icon = supersample(renderApp, iconSize, 4)
+  const iconStride = 1 + iconSize * 4
+  const stride = 1 + width * 4
+  const out = Buffer.alloc(height * stride)
+  const ox = Math.floor((width - iconSize) / 2)
+  const oy = Math.floor((height - iconSize) / 2)
+  for (let y = 0; y < iconSize; y++) {
+    icon.copy(out, (oy + y) * stride + 1 + ox * 4, y * iconStride + 1, (y + 1) * iconStride)
+  }
+  return out
+}
+
 // -- ICO packing ---------------------------------------------------------------
 
 function buildIco(pngs) {
@@ -215,8 +232,20 @@ writeFileSync(join(outDir, 'icon.ico'), buildIco(pngs))
 const bigRaw = supersample(renderApp, 512, 4)
 writeFileSync(join(outDir, 'icon.png'), encodePng(bigRaw, 512))
 
+// Store assets. Tiles get padding so the round icon doesn't touch the tile edges.
+const APPX_ASSETS = [
+  { name: 'StoreLogo.png', w: 50, h: 50, icon: 50 },
+  { name: 'Square44x44Logo.png', w: 44, h: 44, icon: 44 },
+  { name: 'Square150x150Logo.png', w: 150, h: 150, icon: 100 },
+  { name: 'Wide310x150Logo.png', w: 310, h: 150, icon: 100 },
+]
+for (const a of APPX_ASSETS) {
+  writeFileSync(join(appxDir, a.name), encodePng(renderOnCanvas(a.w, a.h, a.icon), a.w, a.h))
+}
+
 console.log('Wrote:')
 console.log('  tray-icon.png (16)')
 console.log('  tray-icon@2x.png (32)')
 console.log('  icon.ico (' + ICO_SIZES.join(', ') + ')')
 console.log('  icon.png (512)')
+console.log('  build/appx: ' + APPX_ASSETS.map((a) => a.name).join(', '))
