@@ -1,4 +1,5 @@
 import { ipcRenderer, contextBridge } from 'electron'
+import type { AutostartMode } from './autostart'
 
 // Legacy passthrough — kept so existing renderer code that uses `window.ipcRenderer`
 // keeps working while we migrate to the typed `flowbreak` API below.
@@ -45,7 +46,9 @@ type Settings = {
   snoozeMinutes: number
   customVideoUrl: string
   locale: LocaleSetting
+  launchAtLogin: boolean
 }
+type AppInfo = { autostartMode: AutostartMode }
 
 function subscribe(channel: string, cb: (...args: unknown[]) => void): Unsubscribe {
   const wrapped = (_e: Electron.IpcRendererEvent, ...a: unknown[]) => cb(...a)
@@ -79,6 +82,7 @@ const flowbreak = {
     open: () => ipcRenderer.send('donate:open'),
   },
   i18n: ipcRenderer.sendSync('i18n:getLocale') as { locale: Locale; dir: 'ltr' | 'rtl' },
+  app: ipcRenderer.sendSync('app:getInfo') as AppInfo,
 }
 
 contextBridge.exposeInMainWorld('flowbreak', flowbreak)

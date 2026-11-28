@@ -6,6 +6,7 @@ export const en: Record<string, string> = {
   'settings.save.saving': 'Saving…',
   'settings.save.saved': 'Saved',
   'settings.section.language': 'Language',
+  'settings.section.startup': 'Startup',
   'settings.section.timing': 'Timing',
   'settings.section.graceSnooze': 'Grace & snooze',
   'settings.section.video': 'Custom break video',
@@ -18,6 +19,10 @@ export const en: Record<string, string> = {
   'settings.language.option.en': 'English',
   'settings.language.option.de': 'Deutsch',
   'settings.language.option.ar': 'العربية',
+
+  'settings.startup.label': 'Start FlowBreak when you sign in',
+  'settings.startup.help': 'FlowBreak runs quietly in the tray, so break reminders work right after you start your computer.',
+  'settings.startup.storeHelp': 'FlowBreak starts automatically when you sign in to Windows. To turn this off, open Windows Settings → Apps → Startup.',
 
   'settings.field.interval.label': 'Break interval',
   'settings.field.interval.help': 'How often you want a break reminder.',

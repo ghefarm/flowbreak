@@ -5,6 +5,7 @@ export const de: Record<string, string> = {
   'settings.save.saving': 'Speichern…',
   'settings.save.saved': 'Gespeichert',
   'settings.section.language': 'Sprache',
+  'settings.section.startup': 'Autostart',
   'settings.section.timing': 'Zeiten',
   'settings.section.graceSnooze': 'Vorlauf & Aufschieben',
   'settings.section.video': 'Eigenes Pausen-Video',
@@ -17,6 +18,10 @@ export const de: Record<string, string> = {
   'settings.language.option.en': 'English',
   'settings.language.option.de': 'Deutsch',
   'settings.language.option.ar': 'العربية',
+
+  'settings.startup.label': 'FlowBreak bei der Anmeldung starten',
+  'settings.startup.help': 'FlowBreak läuft dann im Infobereich, und die Pausen-Erinnerungen funktionieren gleich nach dem Hochfahren.',
+  'settings.startup.storeHelp': 'FlowBreak startet automatisch, wenn du dich bei Windows anmeldest. Abschalten kannst du das in den Windows-Einstellungen unter Apps → Autostart.',
 
   'settings.field.interval.label': 'Pausenintervall',
   'settings.field.interval.help': 'Wie oft du an eine Pause erinnert werden möchtest.',

@@ -11,6 +11,7 @@ type Settings = {
   snoozeMinutes: number
   customVideoUrl: string
   locale: LocaleSetting
+  launchAtLogin: boolean
 }
 
 type SaveState = 'idle' | 'saving' | 'saved'
@@ -48,6 +49,7 @@ export function SettingsWindow() {
   const t = (key: string, params?: Record<string, string | number>) => translate(activeLocale, key, params)
 
   const urlValid = isValidYoutubeUrl(settings.customVideoUrl)
+  const autostartMode = window.flowbreak.app.autostartMode
 
   async function save(patch: Partial<Settings>) {
     setSaveState('saving')
@@ -89,6 +91,27 @@ export function SettingsWindow() {
           <small>{t('settings.language.help')}</small>
         </label>
       </section>
+
+      {autostartMode !== 'unsupported' && (
+        <section className="settings-section">
+          <h2>{t('settings.section.startup')}</h2>
+          {autostartMode === 'toggle' ? (
+            <label className="settings-field settings-checkbox">
+              <div className="field-control">
+                <input
+                  type="checkbox"
+                  checked={settings.launchAtLogin}
+                  onChange={(e) => save({ launchAtLogin: e.target.checked })}
+                />
+                <span>{t('settings.startup.label')}</span>
+              </div>
+              <small>{t('settings.startup.help')}</small>
+            </label>
+          ) : (
+            <p className="settings-note">{t('settings.startup.storeHelp')}</p>
+          )}
+        </section>
+      )}
 
       <section className="settings-section">
         <h2>{t('settings.section.timing')}</h2>

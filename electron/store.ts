@@ -9,6 +9,7 @@ export type Settings = {
   snoozeMinutes: number
   customVideoUrl: string
   locale: LocaleSetting
+  launchAtLogin: boolean
 }
 
 const defaults: Settings = {
@@ -19,6 +20,7 @@ const defaults: Settings = {
   snoozeMinutes: 5,
   customVideoUrl: '',
   locale: 'auto',
+  launchAtLogin: true,
 }
 
 export const store = new Store<Settings>({ defaults })
@@ -42,6 +44,7 @@ export function getSettings(): Settings {
     snoozeMinutes: store.get('snoozeMinutes'),
     customVideoUrl: store.get('customVideoUrl'),
     locale: store.get('locale'),
+    launchAtLogin: store.get('launchAtLogin'),
   }
 }
 

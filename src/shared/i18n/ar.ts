@@ -5,6 +5,7 @@ export const ar: Record<string, string> = {
   'settings.save.saving': 'جارٍ الحفظ…',
   'settings.save.saved': 'تم الحفظ',
   'settings.section.language': 'اللغة',
+  'settings.section.startup': 'التشغيل التلقائي',
   'settings.section.timing': 'التوقيت',
   'settings.section.graceSnooze': 'المهلة والتأجيل',
   'settings.section.video': 'فيديو الاستراحة المخصص',
@@ -17,6 +18,10 @@ export const ar: Record<string, string> = {
   'settings.language.option.en': 'English',
   'settings.language.option.de': 'Deutsch',
   'settings.language.option.ar': 'العربية',
+
+  'settings.startup.label': 'تشغيل FlowBreak عند تسجيل الدخول',
+  'settings.startup.help': 'يعمل FlowBreak بهدوء في شريط المهام، فتعمل تذكيرات الاستراحة مباشرةً بعد تشغيل الكمبيوتر.',
+  'settings.startup.storeHelp': 'يبدأ FlowBreak تلقائيًا عند تسجيل الدخول إلى Windows. لإيقاف ذلك، افتح إعدادات Windows ← التطبيقات ← بدء التشغيل.',
 
   'settings.field.interval.label': 'الفاصل بين الاستراحات',
   'settings.field.interval.help': 'كم مرة تريد تذكيرًا بأخذ استراحة.',

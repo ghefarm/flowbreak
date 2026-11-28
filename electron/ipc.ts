@@ -13,6 +13,7 @@ import {
 } from './timer'
 import { getSettings, updateSettings, type Settings } from './store'
 import { currentLocale } from './i18n'
+import { autostartMode } from './autostart'
 import { isRTL } from '../src/shared/i18n'
 
 const DONATE_URL = 'https://mansourtech.org/flowbreak'
@@ -35,6 +36,7 @@ export const IPC = {
   settingsUpdate: 'settings:update',
   donateOpen: 'donate:open',
   i18nGetLocale: 'i18n:getLocale',
+  appGetInfo: 'app:getInfo',
 } as const
 
 export function registerIpc(): void {
@@ -52,6 +54,10 @@ export function registerIpc(): void {
     const next = updateSettings(patch)
     onSettingsChanged()
     return next
+  })
+
+  ipcMain.on(IPC.appGetInfo, (e) => {
+    e.returnValue = { autostartMode: autostartMode() }
   })
 
   ipcMain.on(IPC.donateOpen, () => {

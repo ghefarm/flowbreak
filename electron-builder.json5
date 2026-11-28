@@ -45,6 +45,8 @@
     "applicationId": "FlowBreak",
     "displayName": "FlowBreak",
     "backgroundColor": "transparent",
+    // StartupTask for the Store build; see electron/autostart.ts.
+    "addAutoLaunchExtension": true,
     // Store listing languages. The UI also ships Arabic (src/shared/i18n/ar.ts),
     // but "ar" is left out for now so Partner Center doesn't require an Arabic listing.
     "languages": ["en-US", "de-DE"],

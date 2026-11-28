@@ -4,6 +4,7 @@ import path from 'node:path'
 import { initTray, destroyTray } from './tray'
 import { initTimer, timerEvents } from './timer'
 import { registerIpc } from './ipc'
+import { initAutostart } from './autostart'
 import { registerAppScheme, registerAppProtocol, enableYoutubeEmbeds } from './protocol'
 import {
   closeBreakWindow,
@@ -40,6 +41,7 @@ app.whenReady().then(() => {
   }
   enableYoutubeEmbeds()
   registerIpc()
+  initAutostart()
   initTimer()
   initTray()
 
