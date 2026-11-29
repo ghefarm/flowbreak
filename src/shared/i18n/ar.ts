@@ -51,6 +51,13 @@ export const ar: Record<string, string> = {
   'break.focusWithCount': '{{focus}} · {{count}} تمارين في المكتبة',
   'break.skip': 'تخطّي الاستراحة',
 
+  // Movement focus areas
+  'movement.focus.shoulders': 'الكتفان',
+  'movement.focus.neck': 'الرقبة',
+  'movement.focus.upper-back': 'أعلى الظهر',
+  'movement.focus.chest': 'الصدر',
+  'movement.focus.full-body': 'الجسم كله',
+
   'prebreak.title': 'الاستراحة تبدأ',
   'prebreak.body': 'قف وتحرّك قليلاً. لن يستغرق الأمر أكثر من دقيقة.',
   'prebreak.startNow': 'ابدأ الآن',

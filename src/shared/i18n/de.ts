@@ -51,6 +51,13 @@ export const de: Record<string, string> = {
   'break.focusWithCount': '{{focus}} · {{count}} Übungen in der Bibliothek',
   'break.skip': 'Pause überspringen',
 
+  // Movement focus areas
+  'movement.focus.shoulders': 'Schultern',
+  'movement.focus.neck': 'Nacken',
+  'movement.focus.upper-back': 'Oberer Rücken',
+  'movement.focus.chest': 'Brust',
+  'movement.focus.full-body': 'Ganzkörper',
+
   'prebreak.title': 'Pause beginnt',
   'prebreak.body': 'Steh auf und beweg dich. Dauert nur eine Minute.',
   'prebreak.startNow': 'Jetzt starten',

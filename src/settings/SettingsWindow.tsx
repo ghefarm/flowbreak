@@ -231,8 +231,8 @@ export function SettingsWindow() {
         <ul className="library-list">
           {MOVEMENTS.map((m) => (
             <li key={m.id}>
-              <span className="library-name">{m.name}</span>
-              <span className="library-focus">{m.focus.replace('-', ' ')}</span>
+              <span className="library-name">{m.name[activeLocale]}</span>
+              <span className="library-focus">{t(`movement.focus.${m.focus}`)}</span>
               <span className="library-duration">{m.durationSeconds}s</span>
             </li>
           ))}

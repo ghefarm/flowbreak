@@ -53,6 +53,13 @@ export const en: Record<string, string> = {
   'break.focusWithCount': '{{focus}} · {{count}} movements in library',
   'break.skip': 'Skip break',
 
+  // Movement focus areas
+  'movement.focus.shoulders': 'Shoulders',
+  'movement.focus.neck': 'Neck',
+  'movement.focus.upper-back': 'Upper back',
+  'movement.focus.chest': 'Chest',
+  'movement.focus.full-body': 'Full body',
+
   // Pre-break toast
   'prebreak.title': 'Break starting',
   'prebreak.body': 'Stand up and move. It’ll take a minute.',

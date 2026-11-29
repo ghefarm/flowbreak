@@ -17,7 +17,7 @@ FlowBreak sits quietly in your system tray, nudges you every so often to stand u
 - **Idle-aware:** if you're away from the keyboard longer than the idle threshold, the countdown pauses — you won't get a break reminder the moment you sit back down.
 - **Grace period + snooze:** a corner toast precedes every break with *Start now* and *Snooze* buttons, so you're never yanked out of deep focus.
 - **Break window:** fullscreen (taskbar stays accessible), dark, distraction-free. Shows one movement from the built-in library with step-by-step instructions.
-- **10-movement library** covering shoulder, neck, upper-back, and chest stretches.
+- **9-movement library** covering shoulder, neck, upper-back, and chest stretches.
 - **Custom YouTube playback:** paste a YouTube URL in Settings and FlowBreak plays it during the break instead of showing a movement from the library. Handy if you're following a specific physiotherapist's routine on YouTube.
 - **Localized UI:** English, Deutsch, العربية (auto-detected from your system).
 - **Live settings:** change any value in Settings and it applies immediately — no restart.
@@ -103,3 +103,7 @@ FlowBreak is free and open source. If it helps you, a small donation keeps it go
 ## License
 
 MIT — see [LICENSE](LICENSE). Fork, modify, redistribute, and use commercially as you like; just keep the copyright notice.
+
+The movement videos in `public/movements/` are **not** covered by the MIT license. They are from [Pexels](https://www.pexels.com) and are used under the [Pexels License](https://www.pexels.com/license/). If you reuse them outside FlowBreak, that license applies (among other things: don't imply that the people shown endorse your product).
+
+Privacy policy: [mansourtech.org/flowbreak/privacy](https://mansourtech.org/flowbreak/privacy)

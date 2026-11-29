@@ -90,8 +90,8 @@ export function BreakWindow() {
         </>
       ) : (
         <>
-          <p className="break-focus">{t('break.focusWithCount', { focus: movement.focus.replace('-', ' '), count: MOVEMENTS.length })}</p>
-          <h1 className="break-title">{movement.name}</h1>
+          <p className="break-focus">{t('break.focusWithCount', { focus: t(`movement.focus.${movement.focus}`), count: MOVEMENTS.length })}</p>
+          <h1 className="break-title">{movement.name[locale]}</h1>
           <div className="break-movement">
             {movement.videoUrl && (
               <video
@@ -109,7 +109,7 @@ export function BreakWindow() {
               />
             )}
             <ol className="break-steps">
-              {movement.steps.map((step, i) => <li key={i}>{step}</li>)}
+              {movement.steps[locale].map((step, i) => <li key={i}>{step}</li>)}
             </ol>
           </div>
         </>
