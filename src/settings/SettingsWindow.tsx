@@ -1,18 +1,10 @@
 import { useEffect, useState } from 'react'
 import { MOVEMENTS } from '../shared/movements'
 import { translate, SUPPORTED_LOCALES, isRTL, type Locale, type LocaleSetting } from '../shared/i18n'
+import { DEFAULT_IDLE_THRESHOLD_MINUTES, MIN_IDLE_THRESHOLD_MINUTES, isValidIdleThreshold } from '../shared/settings'
 import './settings.css'
 
-type Settings = {
-  intervalMinutes: number
-  breakDurationSeconds: number
-  idleThresholdMinutes: number
-  graceSeconds: number
-  snoozeMinutes: number
-  customVideoUrl: string
-  locale: LocaleSetting
-  launchAtLogin: boolean
-}
+type Settings = Awaited<ReturnType<typeof window.flowbreak.settings.get>>
 
 type SaveState = 'idle' | 'saving' | 'saved'
 
@@ -49,7 +41,10 @@ export function SettingsWindow() {
   const t = (key: string, params?: Record<string, string | number>) => translate(activeLocale, key, params)
 
   const urlValid = isValidYoutubeUrl(settings.customVideoUrl)
+  const idleValid = isValidIdleThreshold(settings.idleThresholdMinutes)
+  const idleLimits = { min: MIN_IDLE_THRESHOLD_MINUTES, fallback: DEFAULT_IDLE_THRESHOLD_MINUTES }
   const autostartMode = window.flowbreak.app.autostartMode
+  const meetingDetection = window.flowbreak.app.meetingDetection
 
   async function save(patch: Partial<Settings>) {
     setSaveState('saving')
@@ -151,14 +146,15 @@ export function SettingsWindow() {
           <div className="field-control">
             <input
               type="number"
-              min={10}
+              min={MIN_IDLE_THRESHOLD_MINUTES}
               max={60}
               value={settings.idleThresholdMinutes}
               onChange={(e) => save({ idleThresholdMinutes: Number(e.target.value) })}
+              className={idleValid ? '' : 'invalid'}
             />
             <span className="unit">{t('settings.unit.minutes')}</span>
           </div>
-          <small>{t('settings.field.idleThreshold.help')}</small>
+          <small>{t(idleValid ? 'settings.field.idleThreshold.help' : 'settings.field.idleThreshold.invalid', idleLimits)}</small>
         </label>
       </section>
 
@@ -194,6 +190,37 @@ export function SettingsWindow() {
           </div>
           <small>{t('settings.field.snooze.help')}</small>
         </label>
+      </section>
+
+      <section className="settings-section">
+        <h2>{t('settings.section.meetings')}</h2>
+        {meetingDetection && (
+          <>
+            <label className="settings-field settings-checkbox">
+              <div className="field-control">
+                <input
+                  type="checkbox"
+                  checked={settings.detectCalls}
+                  onChange={(e) => save({ detectCalls: e.target.checked })}
+                />
+                <span>{t('settings.meetings.calls.label')}</span>
+              </div>
+              <small>{t('settings.meetings.calls.help')}</small>
+            </label>
+            <label className="settings-field settings-checkbox">
+              <div className="field-control">
+                <input
+                  type="checkbox"
+                  checked={settings.detectFocus}
+                  onChange={(e) => save({ detectFocus: e.target.checked })}
+                />
+                <span>{t('settings.meetings.focus.label')}</span>
+              </div>
+              <small>{t('settings.meetings.focus.help')}</small>
+            </label>
+          </>
+        )}
+        <p className="settings-note">{t('settings.meetings.manualHelp')}</p>
       </section>
 
       <section className="settings-section">

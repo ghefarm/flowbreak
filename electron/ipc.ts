@@ -8,12 +8,15 @@ import {
   resume,
   snooze,
   startBreakImmediately,
+  startMeetingMode,
+  endMeetingMode,
   takeBreakNow,
   timerEvents,
 } from './timer'
 import { getSettings, updateSettings, type Settings } from './store'
 import { currentLocale } from './i18n'
 import { autostartMode } from './autostart'
+import { meetingDetectionSupported } from './meeting'
 import { isRTL } from '../src/shared/i18n'
 
 const DONATE_URL = 'https://mansourtech.org/flowbreak'
@@ -27,6 +30,8 @@ export const IPC = {
   timerStartBreakImmediately: 'timer:startBreakImmediately',
   timerSnooze: 'timer:snooze',
   timerEndBreakNow: 'timer:endBreakNow',
+  timerStartMeetingMode: 'timer:startMeetingMode',
+  timerEndMeetingMode: 'timer:endMeetingMode',
   timerTick: 'timer:tick',
   preBreakStart: 'preBreak:start',
   breakStart: 'break:start',
@@ -48,6 +53,8 @@ export function registerIpc(): void {
   ipcMain.on(IPC.timerStartBreakImmediately, () => startBreakImmediately())
   ipcMain.on(IPC.timerSnooze, () => snooze())
   ipcMain.on(IPC.timerEndBreakNow, () => endBreakNow())
+  ipcMain.on(IPC.timerStartMeetingMode, () => startMeetingMode())
+  ipcMain.on(IPC.timerEndMeetingMode, () => endMeetingMode())
 
   ipcMain.handle(IPC.settingsGet, () => getSettings())
   ipcMain.handle(IPC.settingsUpdate, (_e, patch: Partial<Settings>) => {
@@ -57,7 +64,7 @@ export function registerIpc(): void {
   })
 
   ipcMain.on(IPC.appGetInfo, (e) => {
-    e.returnValue = { autostartMode: autostartMode() }
+    e.returnValue = { autostartMode: autostartMode(), meetingDetection: meetingDetectionSupported }
   })
 
   ipcMain.on(IPC.donateOpen, () => {

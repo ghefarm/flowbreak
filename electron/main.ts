@@ -4,6 +4,7 @@ import path from 'node:path'
 import { initTray, destroyTray } from './tray'
 import { initTimer, timerEvents } from './timer'
 import { registerIpc } from './ipc'
+import { stopHelper } from './meeting'
 import { initAutostart } from './autostart'
 import { registerAppScheme, registerAppProtocol, enableYoutubeEmbeds } from './protocol'
 import {
@@ -68,4 +69,5 @@ app.on('window-all-closed', (e: Electron.Event) => {
 app.on('before-quit', () => {
   destroyAllWindows()
   destroyTray()
+  stopHelper()
 })

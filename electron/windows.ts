@@ -47,7 +47,7 @@ function loadPage(win: BrowserWindow, page: 'index' | 'break' | 'prebreak'): voi
 let breakWin: BrowserWindow | null = null
 let preBreakWin: BrowserWindow | null = null
 
-const TOAST_WIDTH = 380
+const TOAST_WIDTH = 440
 const TOAST_HEIGHT = 170
 const TOAST_MARGIN = 20
 

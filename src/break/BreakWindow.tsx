@@ -115,12 +115,20 @@ export function BreakWindow() {
         </>
       )}
 
-      <button
-        className="break-skip"
-        onClick={() => window.flowbreak.timer.endBreakNow()}
-      >
-        {t('break.skip')}
-      </button>
+      <div className="break-actions">
+        <button
+          className="break-action"
+          onClick={() => window.flowbreak.timer.startMeetingMode()}
+        >
+          {t('break.meeting')}
+        </button>
+        <button
+          className="break-action"
+          onClick={() => window.flowbreak.timer.endBreakNow()}
+        >
+          {t('break.skip')}
+        </button>
+      </div>
     </div>
   )
 }

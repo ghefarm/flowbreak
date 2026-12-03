@@ -194,3 +194,71 @@ rest timer
 ```
 © 2026 MansourTech
 ```
+
+---
+
+## 7. Nächstes Update: Meeting-Erkennung
+
+Nur die Felder, die sich gegenüber 1.0.0 ändern. Alles andere bleibt wie oben.
+
+**Eigenschaften / Datenschutz:** keine Änderung. Die Erkennung läuft nur lokal: FlowBreak fragt Windows (Audio-Sitzungen und Registry), *ob* Mikrofon oder Kamera gerade benutzt werden, nie Ton oder Bild, und überträgt nichts. Keine neue Capability nötig (`runFullTrust` reicht). Datenschutzseite auf mansourtech.org um einen Satz dazu ergänzen.
+
+**Hinweise für die Zertifizierung** (optional, Englisch):
+
+```
+Meeting detection: FlowBreak only checks whether the microphone or camera is in use (Windows audio session state and the privacy settings in the registry) and whether presentation mode or a full-screen app is active. It does this through a small readable PowerShell script (meeting-helper.ps1 in the app's data folder). It never accesses audio or video, and nothing leaves the device. Can be turned off in Settings > Meetings.
+```
+
+**Vor dem Einreichen testen:** Store-Build (`npm run build:store`) installieren, Intervall auf 1 Min., Teams-Call starten. Tray muss „Pause kommt nach dem Anruf“ zeigen.
+
+### Deutsch
+
+**Beschreibung:** nach dem Absatz zur Abwesenheit einfügen
+
+```
+FlowBreak nimmt Rücksicht auf Meetings: Sind Mikrofon oder Kamera aktiv, etwa in Teams, Zoom oder Meet, oder läuft eine Präsentation, kommt die Pause erst danach. Für Meetings ohne Kamera und Mikrofon gibt es den Meeting-Modus im Infobereich.
+```
+
+**Funktionen-Liste:** nach „Erkennt Abwesenheit …“ einfügen
+
+```
+• Erkennt Anrufe und Präsentationen und zeigt die Pause erst danach
+```
+
+**Produktfeatures:** neue Zeile
+
+```
+Pause erst nach Anrufen und Präsentationen
+```
+
+**Neuigkeiten in dieser Version**
+
+```
+Neu: Die Pause kommt erst nach dem Anruf oder der Präsentation. Für andere Meetings gibt es den Meeting-Modus im Infobereich.
+```
+
+### English
+
+**Description:** insert after the paragraph about being away
+
+```
+FlowBreak respects your meetings: when your microphone or camera is in use, for example in Teams, Zoom or Meet, or while you present, the break waits until you're done. For meetings without camera or microphone, there's a meeting mode in the tray.
+```
+
+**Features list:** insert after "Detects when you're away …"
+
+```
+• Detects calls and presentations and shows the break afterwards
+```
+
+**Product features:** new line
+
+```
+Breaks wait until your call or presentation ends
+```
+
+**What's new in this version**
+
+```
+New: breaks now wait until your call or presentation ends. For other meetings, use meeting mode in the tray.
+```

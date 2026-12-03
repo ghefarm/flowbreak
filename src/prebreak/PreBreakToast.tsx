@@ -47,6 +47,12 @@ export function PreBreakToast() {
         >
           {t('prebreak.snooze', { minutes: snoozeMinutes })}
         </button>
+        <button
+          className="toast-btn"
+          onClick={() => window.flowbreak.timer.startMeetingMode()}
+        >
+          {t('prebreak.meeting')}
+        </button>
       </div>
     </div>
   )

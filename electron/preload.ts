@@ -1,5 +1,8 @@
 import { ipcRenderer, contextBridge } from 'electron'
 import type { AutostartMode } from './autostart'
+import type { TimerState } from './timer'
+import type { Settings } from './store'
+import type { Locale } from '../src/shared/i18n'
 
 // Legacy passthrough — kept so existing renderer code that uses `window.ipcRenderer`
 // keeps working while we migrate to the typed `flowbreak` API below.
@@ -24,31 +27,7 @@ contextBridge.exposeInMainWorld('ipcRenderer', {
 
 // Typed FlowBreak API. Keep channel strings in sync with electron/ipc.ts.
 type Unsubscribe = () => void
-type TimerState = {
-  remainingMs: number
-  intervalMs: number
-  preBreakRemainingMs: number
-  preBreakDurationMs: number
-  breakRemainingMs: number
-  breakDurationMs: number
-  paused: boolean
-  onPreBreak: boolean
-  onBreak: boolean
-  idleSec: number
-}
-type Locale = 'en' | 'de' | 'ar'
-type LocaleSetting = 'auto' | Locale
-type Settings = {
-  intervalMinutes: number
-  breakDurationSeconds: number
-  idleThresholdMinutes: number
-  graceSeconds: number
-  snoozeMinutes: number
-  customVideoUrl: string
-  locale: LocaleSetting
-  launchAtLogin: boolean
-}
-type AppInfo = { autostartMode: AutostartMode }
+type AppInfo = { autostartMode: AutostartMode; meetingDetection: boolean }
 
 function subscribe(channel: string, cb: (...args: unknown[]) => void): Unsubscribe {
   const wrapped = (_e: Electron.IpcRendererEvent, ...a: unknown[]) => cb(...a)
@@ -66,6 +45,8 @@ const flowbreak = {
     startBreakImmediately: () => ipcRenderer.send('timer:startBreakImmediately'),
     snooze: () => ipcRenderer.send('timer:snooze'),
     endBreakNow: () => ipcRenderer.send('timer:endBreakNow'),
+    startMeetingMode: () => ipcRenderer.send('timer:startMeetingMode'),
+    endMeetingMode: () => ipcRenderer.send('timer:endMeetingMode'),
     onTick: (cb: (state: TimerState) => void): Unsubscribe =>
       subscribe('timer:tick', (state) => cb(state as TimerState)),
     onPreBreakStart: (cb: () => void): Unsubscribe => subscribe('preBreak:start', () => cb()),
