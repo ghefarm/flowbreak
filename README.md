@@ -4,7 +4,7 @@ A gentle break reminder for developers with shoulder, neck, and back issues.
 
 FlowBreak sits quietly in your system tray, nudges you every so often to stand up and move, and gets out of your way the rest of the time. It detects when you step away from the keyboard and doesn't count that time against your break interval (so you get reminded when you actually need it, not after a long lunch).
 
-> **Status:** v0.2 (early and usable, MIT-licensed). Windows and Linux builds are available; macOS is not yet shipped.
+> **Status:** v1.0 (MIT-licensed). Windows builds are available; the Microsoft Store version is in certification. Linux and macOS are not yet shipped.
 
 > **Built with AI assistance:** FlowBreak was developed in collaboration with multiple AIs (Manus, CoPilot and Claude Code), out of curiosity and to some degree as a research how they differ in output and which model is better for which needs (market research, Coding, Review). I found, that Manus is the best in "market research, automation and conception"; claude domintaed with large contexts, especially by code reviews.
 > This is my first public release of an application produced primarily through AI-assisted development, shared as an open experiment in how this way of building software evolves.
@@ -29,7 +29,7 @@ FlowBreak sits quietly in your system tray, nudges you every so often to stand u
 
 **Windows:** download the installer from the [latest release](https://github.com/ghefarm/flowbreak/releases) and run it. The NSIS installer lets you pick your install directory.
 
-**Linux:** download the `.AppImage` from the [latest release](https://github.com/ghefarm/flowbreak/releases), mark it executable (`chmod +x FlowBreak-Linux-*.AppImage`), and run it — no installation required.
+**Linux:** not yet published. You can build an `.AppImage` yourself with `npm run build:linux` (see below).
 
 **macOS:** not yet published.
 
