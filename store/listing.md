@@ -197,7 +197,7 @@ rest timer
 
 ---
 
-## 7. Nächstes Update: Meeting-Erkennung
+## 7. Update 1.1.0: Meeting-Erkennung
 
 Nur die Felder, die sich gegenüber 1.0.0 ändern. Alles andere bleibt wie oben.
 
